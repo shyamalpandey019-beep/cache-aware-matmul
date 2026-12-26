@@ -37,7 +37,7 @@ The earlier 512 x 512 measurement (469.058 ms naive, 17.861 ms reordered, 24.038
 
 [`analysis/compiler-notes.md`](analysis/compiler-notes.md) compares GCC `-O0` and `-O3 -mavx2` output for a row-update loop and records the observed AVX2 vector instructions. LLVM/Clang was not available here.
 
-At 2048 x 2048, a [hosted Cachegrind run](results/cachegrind-2048.md) measured simulated D1 miss rates of 5.0% reordered, 5.6% tile-128 blocked and 4.2% explicit AVX2. The blocked kernel ran faster natively despite **more** simulated D1 misses; these counters do not establish the cause of its runtime gain.
+At 2048 x 2048, a [hosted Cachegrind run](results/cachegrind-2048.md) measured simulated D1 miss rates of 5.0% reordered, 5.6% tile-128 blocked and 4.2% explicit AVX2; tile-64 and tile-32 blocking measured 6.1% and 7.2%. The blocked kernel ran faster natively despite **more** simulated D1 misses; these counters do not establish the cause of its runtime gain.
 
 ## Related ML experiment
 
