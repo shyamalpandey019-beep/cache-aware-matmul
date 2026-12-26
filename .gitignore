@@ -1,4 +1,5 @@
 /matmul
+/matmul_avx2
 /matmul_profile
 /gmon.out
 /profile.txt
