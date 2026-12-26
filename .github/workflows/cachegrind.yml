@@ -20,5 +20,5 @@ jobs:
           for variant in reordered blocked avx2; do
             echo "===== $variant ====="
             valgrind --tool=cachegrind --cachegrind-out-file="cachegrind.$variant" --log-file="cachegrind.$variant.log" ./matmul_avx2 512 1 64 "$variant"
-            grep -E 'D   refs:|D1  misses:|D1  miss rate:' "cachegrind.$variant.log"
+            cat "cachegrind.$variant.log"
           done
