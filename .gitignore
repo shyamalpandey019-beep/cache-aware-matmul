@@ -1,0 +1,6 @@
+/matmul
+/matmul_profile
+/gmon.out
+/profile.txt
+*.o
+/build/
