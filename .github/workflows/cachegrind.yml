@@ -1,0 +1,24 @@
+name: Cachegrind comparison
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cachegrind.yml'
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Cachegrind
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y valgrind
+      - name: Build benchmark
+        run: make matmul_avx2
+      - name: Measure data-cache misses per variant
+        run: |
+          for variant in reordered blocked avx2; do
+            echo "===== $variant ====="
+            valgrind --tool=cachegrind --cachegrind-out-file="cachegrind.$variant" --log-file="cachegrind.$variant.log" ./matmul_avx2 512 1 64 "$variant"
+            grep -E 'D   refs:|D1  misses:|D1  miss rate:' "cachegrind.$variant.log"
+          done
