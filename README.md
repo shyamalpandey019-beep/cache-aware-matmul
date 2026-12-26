@@ -12,7 +12,7 @@ make run-avx2          # ./matmul_avx2 512 5 32
 ./matmul 2048 3 128 reordered
 ./matmul 2048 3 128 blocked
 make profile           # separate gprof build; writes profile.txt
-./scripts/profile_cache.sh 512 32   # optional Linux perf hardware counters
+bash scripts/profile_cache.sh 512 32   # optional Linux perf hardware counters
 make clean
 ```
 
