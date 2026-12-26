@@ -22,6 +22,7 @@ jobs:
             echo "===== $variant ====="
             valgrind --tool=cachegrind --cache-sim=yes --cachegrind-out-file="cachegrind.$variant" --log-file="cachegrind.$variant.log" ./matmul_avx2 2048 1 128 "$variant"
             cat "cachegrind.$variant.log"
+          done
           for tile in 32 64; do
             echo "===== blocked tile=$tile ====="
             valgrind --tool=cachegrind --cache-sim=yes --cachegrind-out-file="cachegrind.blocked.$tile" --log-file="cachegrind.blocked.$tile.log" ./matmul_avx2 2048 1 "$tile" blocked
