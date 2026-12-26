@@ -1,0 +1,19 @@
+{
+  "dataset": "MNIST",
+  "seed": 2026,
+  "train_count": 60000,
+  "test_count": 10000,
+  "device": "cpu",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3136494880278905,
+      "test_accuracy": 0.9664
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.08300203899343808,
+      "test_accuracy": 0.9799
+    }
+  ]
+}
